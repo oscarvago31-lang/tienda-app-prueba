@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Administrar tienda</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#6d1f33">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<header><div class="w">
+  <a class="logo" href="/" id="logo">Administrar</a>
+  <a class="ghost" href="/" style="text-decoration:none;display:inline-flex;align-items:center">Ver tienda</a>
+  <button class="ghost" type="button" id="salir" hidden>Salir</button>
+</div></header>
+
+<!-- Inicio de sesión -->
+<main class="w" id="vLogin" hidden>
+  <form class="box login" id="fLogin">
+    <h3>Entrar al panel</h3>
+    <p class="small">Solo para la dueña o dueño de la tienda.</p>
+    <label>Correo<input id="lEmail" type="email" autocomplete="username" required></label>
+    <label>Contraseña<input id="lPass" type="password" autocomplete="current-password" required></label>
+    <p class="err" id="lErr" hidden></p>
+    <button class="btn" type="submit" id="lBtn">Entrar</button>
+  </form>
+</main>
+
+<!-- Sin permiso -->
+<main class="w" id="vNoAdmin" hidden>
+  <div class="box login">
+    <h3>Tu usuario aún no es administrador</h3>
+    <p class="small">Corre el «PASO FINAL» del archivo <b>supabase/setup.sql</b> con tu correo en el SQL Editor de Supabase y vuelve a entrar.</p>
+  </div>
+</main>
+
+<!-- Panel -->
+<main class="w" id="vPanel" hidden>
+  <div class="admin-grid">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <form class="box" id="fProd">
+        <h3 id="fTitulo">Nuevo producto</h3>
+        <label>Nombre<input id="pNombre" maxlength="80" required></label>
+        <div class="row">
+          <label>Precio (MXN)<input id="pPrecio" type="number" min="0" step="0.01" inputmode="decimal" required></label>
+          <label>Categoría<select id="pCat"></select></label>
+        </div>
+        <label>Descripción<textarea id="pDesc" rows="3" maxlength="300" placeholder="Tamaño, color, marca, material…"></textarea></label>
+        <div class="row" style="align-items:center">
+          <div class="prev" id="pPrev" style="flex:none"></div>
+          <label>Foto<input id="pFoto" type="file" accept="image/*"></label>
+        </div>
+        <label class="chk"><input id="pDisp" type="checkbox" checked> Disponible</label>
+        <div class="row">
+          <button class="btn" type="submit" id="pGuardar">Guardar producto</button>
+          <button class="ghost" type="button" id="pCancelar" hidden>Cancelar edición</button>
+        </div>
+      </form>
+
+      <form class="box" id="fCfg">
+        <h3>Datos de la tienda</h3>
+        <label>Nombre de la tienda<input id="cNombre" maxlength="40" required></label>
+        <label>WhatsApp para pedidos (10 dígitos)<input id="cWa" inputmode="numeric" placeholder="5512345678"></label>
+        <label>Punto de entrega o zona<input id="cZona" maxlength="120" placeholder="Ej. Metro Coyoacán o a domicilio en Tlalpan"></label>
+        <button class="btn" type="submit">Guardar datos</button>
+      </form>
+    </div>
+
+    <div class="box">
+      <div class="row" style="align-items:baseline"><h3 style="flex:1 1 auto">Tus productos</h3><span class="small" id="cuenta"></span></div>
+      <input type="search" id="aBuscar" placeholder="Buscar producto" aria-label="Buscar producto">
+      <div id="lista"></div>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast" hidden></div>
+<script type="module" src="/js/admin.js"></script>
+</body>
+</html>
