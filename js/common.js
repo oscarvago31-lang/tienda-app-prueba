@@ -31,10 +31,19 @@ export function toast(msg) {
 
 export const fotoUrl = path => path ? sb.storage.from('fotos').getPublicUrl(path).data.publicUrl : '';
 
+// Todas las fotos de un producto, la principal primero.
+// (Los productos creados antes de tener varias fotos solo traen "foto".)
+export const fotosDe = p => (Array.isArray(p.fotos) && p.fotos.length) ? p.fotos : (p.foto ? [p.foto] : []);
+
 export function pic(p) {
-  if (p.foto) return `<img src="${esc(fotoUrl(p.foto))}" alt="${esc(p.nombre)}" loading="lazy">`;
+  const f = fotosDe(p)[0];
+  if (f) return `<img src="${esc(fotoUrl(f))}" alt="${esc(p.nombre)}" loading="lazy">`;
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${cat(p.categoria).i}</svg>`;
 }
+
+// La barra del navegador en el celular toma el color principal de css/colores.css
+const colorPrincipal = getComputedStyle(document.documentElement).getPropertyValue('--color-principal').trim();
+if (colorPrincipal) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', colorPrincipal);
 
 // Registra el service worker (lo que hace instalable la app y que abra sin internet)
 if ('serviceWorker' in navigator) {

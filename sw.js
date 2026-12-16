@@ -1,7 +1,7 @@
 // Service worker: hace la tienda instalable y que abra aunque falle el internet.
 // Cuando cambies archivos de la tienda, sube el número de versión.
-const VERSION = 'tienda-v1';
-const BASE = ['/', '/index.html', '/admin.html', '/css/styles.css', '/js/common.js', '/js/config.js',
+const VERSION = 'tienda-v2';
+const BASE = ['/', '/index.html', '/admin.html', '/css/colores.css', '/css/styles.css', '/js/common.js', '/js/config.js',
   '/js/tienda.js', '/js/admin.js', '/manifest.json', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', e => {

@@ -62,8 +62,11 @@ Cada vez que cambies un archivo en GitHub, Netlify publica la nueva versión sol
 
 1. Entra a `tutienda.netlify.app/admin` con tu correo y contraseña.
 2. En **Datos de la tienda** pon el nombre, tu WhatsApp (10 dígitos) y tu zona o punto de entrega.
-3. Agrega tus productos con foto, precio, categoría y descripción. Las fotos se reducen solas para ahorrar espacio.
-4. Si algo se acaba, edítalo y quita **Disponible**: aparece como *Agotado*.
+3. Agrega tus productos con fotos, precio, categoría y descripción. Puedes elegir varias fotos a la vez (hasta 8). La marcada como **Principal** es la que aparece en el catálogo; toca ★ en otra para cambiarla. Las fotos se reducen solas para ahorrar espacio.
+4. En la tienda, los productos con más de una foto muestran un ícono con el número de fotos. Al tocar la foto se abre la ficha del producto, con la galería y sus miniaturas.
+5. Si algo se acaba, edítalo y quita **Disponible**: aparece como *Agotado*.
+
+> **¿Tu tienda ya estaba funcionando antes de que hubiera varias fotos?** Vuelve a correr `supabase/setup.sql` completo en el SQL Editor (paso 1.1). Agrega la columna de varias fotos y conserva las fotos que ya tenías. Se puede correr las veces que quieras.
 
 ---
 
@@ -82,7 +85,7 @@ Comparte el enlace con tus clientes por WhatsApp, Instagram o Facebook.
 |---|---|
 | Cambiar nombre, WhatsApp o zona | Panel → Datos de la tienda |
 | Cambiar categorías | `js/common.js` (lista `CATS`) **y** la línea `check (categoria in (...))` en Supabase |
-| Cambiar colores | `css/styles.css`, primera línea (`--wine`, `--acc`) |
+| Cambiar colores | `css/colores.css` (viene explicado y trae combinaciones listas) |
 | Cambiar el nombre de la app instalada | `manifest.json` (`name` y `short_name`) |
 | Que los clientes vean los cambios de diseño | Sube el número en `sw.js` (`tienda-v1` → `tienda-v2`) |
 
@@ -95,6 +98,7 @@ Comparte el enlace con tus clientes por WhatsApp, Instagram o Facebook.
 ```
 index.html          Tienda (lo que ven los clientes)
 admin.html          Panel con inicio de sesión
+css/colores.css     Colores de la tienda (el único archivo que hay que tocar para cambiarlos)
 css/styles.css      Diseño
 js/config.js        Conexión a Supabase (URL y clave pública)
 js/common.js        Categorías y funciones compartidas

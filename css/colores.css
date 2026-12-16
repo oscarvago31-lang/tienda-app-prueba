@@ -1,0 +1,51 @@
+/* =========================================================
+   COLORES DE LA TIENDA
+   Cambia solo los valores después de los dos puntos (:).
+   Los colores van en formato #RRGGBB. Para elegir uno:
+   busca "color picker" en Google y copia el código que empieza con #.
+
+   Todo lo demás (fondo, bordes, tarjetas, modo oscuro) se calcula
+   solo a partir de estos colores, así que no hay que tocar nada más.
+
+   Después de cambiarlos, sube el número de versión en sw.js
+   (por ejemplo tienda-v2 → tienda-v3) para que los clientes que
+   ya instalaron la app vean los colores nuevos.
+   ========================================================= */
+:root {
+
+  /* 1. Color principal: encabezado, portada, íconos y tono general */
+  --color-principal: #4b2a7b;          /* vino */
+
+  /* 2. Color del texto sobre el color principal.
+        Usa #ffffff (blanco) si el principal es oscuro,
+        o #1a1a1a (casi negro) si el principal es claro. */
+  --color-texto-principal: #ffffff;
+
+  /* 3. Color de los botones (Agregar, Carrito, Guardar…) */
+  --color-botones: #12857b;            /* coral */
+
+  /* 4. Color del texto dentro de los botones */
+  --color-texto-botones: #ffffff;
+
+  /* 5. Botón «Enviar pedido por WhatsApp» */
+  --color-whatsapp: #1f9d55;
+
+  /* 6. Modo claro/oscuro:
+        light dark → sigue la configuración del celular del cliente
+        light      → siempre claro
+        dark       → siempre oscuro */
+  --modo: light dark;
+}
+
+/* ---------------------------------------------------------
+   IDEAS DE COMBINACIONES (copia los valores de arriba):
+
+                        principal  botones  texto-botones
+   Vino y coral (actual) #6d1f33   #ff5a3c  #ffffff
+   Azul marino y dorado  #1d2b4f   #e0a526  #1a1a1a
+   Verde bosque y miel   #1f4d3a   #e8a33d  #1a1a1a
+   Negro elegante        #1a1a1a   #c9a227  #1a1a1a
+   Rosa y fucsia         #a3245c   #e0307f  #ffffff
+   Morado y turquesa     #4b2a7b   #12857b  #ffffff
+   (En todas, texto-principal va en #ffffff.)
+   --------------------------------------------------------- */

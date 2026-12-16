@@ -13,6 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="/css/colores.css">
 <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
@@ -49,6 +50,11 @@
   <div class="db" id="cartList"></div>
   <div class="df" id="cartFoot"></div>
 </aside>
+
+<dialog class="ficha" id="ficha" aria-labelledby="fichaT">
+  <button class="x fx" type="button" data-cerrar-ficha aria-label="Cerrar">✕</button>
+  <div id="fichaBody"></div>
+</dialog>
 
 <div class="install" id="install" hidden>
   <p id="installTxt">Instala la tienda en tu celular para pedir más rápido.</p>

@@ -11,10 +11,16 @@ create table if not exists public.productos (
   precio      numeric(10,2) not null default 0 check (precio >= 0),
   categoria   text not null check (categoria in ('belleza','bolsos','relojes','plata','audio','ropa')),
   descripcion text not null default '',
-  foto        text,                          -- ruta de la foto dentro del bucket "fotos"
+  foto        text,                          -- ruta de la foto principal dentro del bucket "fotos"
+  fotos       text[] not null default '{}',  -- todas las fotos del producto (la principal primero)
   disponible  boolean not null default true,
   creado      timestamptz not null default now()
 );
+
+-- 1b) VARIAS FOTOS POR PRODUCTO (para tiendas creadas antes de este cambio)
+alter table public.productos add column if not exists fotos text[] not null default '{}';
+update public.productos set fotos = array[foto]
+  where foto is not null and cardinality(fotos) = 0;
 
 -- 2) DATOS DE LA TIENDA (una sola fila)
 create table if not exists public.config (

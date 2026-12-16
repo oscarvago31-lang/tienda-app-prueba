@@ -1,4 +1,6 @@
-import { sb, CATS, $, esc, mxn, cat, ls, toast, pic } from './common.js';
+import { sb, CATS, $, esc, mxn, cat, ls, toast, pic, fotosDe, fotoUrl } from './common.js';
+
+const ICONO_FOTOS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>';
 
 let PRODS = [];
 let CFG = { nombre: 'Mi tienda', whatsapp: '', zona: '' };
@@ -43,15 +45,18 @@ function renderGrid() {
   const c = sel === 'todo' ? null : cat(sel);
   $('#secT').textContent = c ? c.n : 'Todo';
   $('#secN').textContent = (c ? c.d + ' · ' : '') + l.length + (l.length === 1 ? ' producto' : ' productos');
-  $('#grid').innerHTML = l.length ? l.map(p => `
+  $('#grid').innerHTML = l.length ? l.map(p => {
+    const n = fotosDe(p).length;
+    return `
     <article class="p">
-      <div class="ph">${pic(p)}<span class="tag">${esc(cat(p.categoria).n)}</span>${p.disponible ? '' : '<span class="out">Agotado</span>'}</div>
+      <button class="ph" type="button" data-ver="${esc(p.id)}" aria-label="${n > 1 ? `Ver las ${n} fotos de` : 'Ver detalles de'} ${esc(p.nombre)}">${pic(p)}<span class="tag">${esc(cat(p.categoria).n)}</span>${n > 1 ? `<span class="nfot">${ICONO_FOTOS}${n}</span>` : ''}${p.disponible ? '' : '<span class="out">Agotado</span>'}</button>
       <div class="pb">
         <h3>${esc(p.nombre)}</h3>
         ${p.descripcion ? `<p>${esc(p.descripcion)}</p>` : ''}
         <div class="pr"><b>${mxn(p.precio)}</b><button class="btn" type="button" data-add="${esc(p.id)}" ${p.disponible ? '' : 'disabled'}>Agregar</button></div>
       </div>
-    </article>`).join('')
+    </article>`;
+  }).join('')
     : `<p class="empty">${PRODS.length ? 'No encontramos productos con esa búsqueda.' : 'Muy pronto tendremos productos aquí.'}</p>`;
 }
 
@@ -111,6 +116,71 @@ function actualizarWhatsApp() {
     <p class="small">Se abre WhatsApp con tu pedido listo. Lo confirmamos por ahí.</p>`;
 }
 
+// ---------- Ficha del producto (galería de fotos) ----------
+let fichaP = null, fichaI = 0;
+
+function abrirFicha(p) {
+  fichaP = p; fichaI = 0;
+  const fs = fotosDe(p), n = fs.length;
+  $('#fichaBody').innerHTML = `
+    <div class="fg" id="fg">
+      ${n ? `<img id="fgImg" src="${esc(fotoUrl(fs[0]))}" alt="">` : pic(p)}
+      ${n > 1 ? `
+        <button class="nav fprev" type="button" data-paso="-1" aria-label="Foto anterior">‹</button>
+        <button class="nav fnext" type="button" data-paso="1" aria-label="Foto siguiente">›</button>
+        <span class="cnt" id="fgCnt" aria-live="polite"></span>` : ''}
+    </div>
+    ${n > 1 ? `<div class="thumbs">${fs.map((r, i) => `
+      <button type="button" data-foto="${i}" aria-label="Ver foto ${i + 1} de ${n}"><img src="${esc(fotoUrl(r))}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
+    <div class="fb">
+      <span class="small">${esc(cat(p.categoria).n)}</span>
+      <h2 id="fichaT">${esc(p.nombre)}</h2>
+      ${p.descripcion ? `<p>${esc(p.descripcion)}</p>` : ''}
+      <div class="pr"><b>${mxn(p.precio)}</b>${p.disponible
+        ? `<button class="btn" type="button" data-add="${esc(p.id)}">Agregar al carrito</button>`
+        : '<button class="btn" type="button" disabled>Agotado</button>'}</div>
+    </div>`;
+  if (n) mostrarFoto(0);
+  $('#ficha').showModal();
+}
+
+function mostrarFoto(i) {
+  const fs = fotosDe(fichaP), n = fs.length;
+  if (!n) return;
+  fichaI = (i + n) % n;
+  const img = $('#fgImg');
+  img.src = fotoUrl(fs[fichaI]);
+  img.alt = fichaP.nombre + (n > 1 ? ` · foto ${fichaI + 1} de ${n}` : '');
+  if (n > 1) {
+    $('#fgCnt').textContent = `${fichaI + 1} / ${n}`;
+    document.querySelectorAll('#ficha [data-foto]').forEach(b => {
+      const activa = Number(b.dataset.foto) === fichaI;
+      b.setAttribute('aria-current', activa);
+      if (activa) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    });
+  }
+}
+
+const cerrarFicha = () => { if ($('#ficha').open) $('#ficha').close(); };
+
+// Cerrar al tocar fuera de la ficha
+$('#ficha').addEventListener('click', e => { if (e.target.id === 'ficha') cerrarFicha(); });
+
+// Flechas del teclado
+$('#ficha').addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') mostrarFoto(fichaI - 1);
+  if (e.key === 'ArrowRight') mostrarFoto(fichaI + 1);
+});
+
+// Deslizar con el dedo
+let toqueX = null;
+$('#ficha').addEventListener('pointerdown', e => { if (e.target.closest('#fg')) toqueX = e.clientX; });
+$('#ficha').addEventListener('pointerup', e => {
+  if (toqueX === null) return;
+  const dx = e.clientX - toqueX; toqueX = null;
+  if (Math.abs(dx) > 40) mostrarFoto(fichaI + (dx < 0 ? 1 : -1));
+});
+
 // ---------- Paneles ----------
 function abrir() { $('#ov').hidden = false; $('#cart').hidden = false; $('#cart .x').focus(); }
 function cerrar() { $('#ov').hidden = true; $('#cart').hidden = true; }
@@ -119,7 +189,11 @@ function cerrar() { $('#ov').hidden = true; $('#cart').hidden = true; }
 document.addEventListener('click', e => {
   const t = e.target; let b;
   if ((b = t.closest('[data-cat]'))) { sel = b.dataset.cat; renderCats(); renderGrid(); return; }
-  if ((b = t.closest('[data-add]'))) { const id = b.dataset.add; CART[id] = (CART[id] || 0) + 1; guardarCarrito(); renderCart(); toast('Agregado al carrito'); return; }
+  if ((b = t.closest('[data-ver]'))) { const p = PRODS.find(x => x.id === b.dataset.ver); if (p) abrirFicha(p); return; }
+  if ((b = t.closest('[data-foto]'))) { mostrarFoto(Number(b.dataset.foto)); return; }
+  if ((b = t.closest('[data-paso]'))) { mostrarFoto(fichaI + Number(b.dataset.paso)); return; }
+  if (t.closest('[data-cerrar-ficha]')) { cerrarFicha(); return; }
+  if ((b = t.closest('[data-add]'))) { const id = b.dataset.add; CART[id] = (CART[id] || 0) + 1; guardarCarrito(); renderCart(); cerrarFicha(); toast('Agregado al carrito'); return; }
   if ((b = t.closest('[data-inc]'))) { CART[b.dataset.inc]++; guardarCarrito(); renderCart(); return; }
   if ((b = t.closest('[data-dec]'))) { const id = b.dataset.dec; CART[id]--; if (CART[id] <= 0) delete CART[id]; guardarCarrito(); renderCart(); return; }
   if (t.closest('#cartBtn')) { renderCart(); abrir(); return; }
