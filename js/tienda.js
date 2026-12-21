@@ -54,7 +54,7 @@ function renderGrid() {
         <h3>${esc(p.nombre)}</h3>
         ${p.descripcion ? `<p>${esc(p.descripcion)}</p>` : ''}
         <div class="pr">
-          ${tieneDescuento(p) ? `<div class="price"><b>${mxn(p.precio_descuento)}</b><s>${mxn(p.precio)}</s></div>` : `<div class="price"><b>${mxn(p.precio)}</b></div>`}
+          ${tieneDescuento(p) ? `<div class="price"><b>${mxn(p.precio_descuento)}</b><s>${mxn(p.precio)}</s></div>` : `<div class="price"><b> ${mxn(p.precio)}</b></div>`}
           <button class="btn" type="button" data-add="${esc(p.id)}" ${p.disponible ? '' : 'disabled'}>Agregar</button>
         </div>
       </div>
