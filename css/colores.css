@@ -14,7 +14,7 @@
 :root {
 
   /* 1. Color principal: encabezado, portada, íconos y tono general */
-  --color-principal: #4b2a7b;          /* vino */
+  --color-principal: #4b2a78;          /* morado profundo LUNOVA */
 
   /* 2. Color del texto sobre el color principal.
         Usa #ffffff (blanco) si el principal es oscuro,
@@ -22,10 +22,10 @@
   --color-texto-principal: #ffffff;
 
   /* 3. Color de los botones (Agregar, Carrito, Guardar…) */
-  --color-botones: #12857b;            /* coral */
+  --color-botones: #d8bd8a;            /* champagne */
 
   /* 4. Color del texto dentro de los botones */
-  --color-texto-botones: #ffffff;
+  --color-texto-botones: #34234b;
 
   /* 5. Botón «Enviar pedido por WhatsApp» */
   --color-whatsapp: #1f9d55;
@@ -34,7 +34,7 @@
         light dark → sigue la configuración del celular del cliente
         light      → siempre claro
         dark       → siempre oscuro */
-  --modo: light dark;
+  --modo: light;
 }
 
 /* ---------------------------------------------------------
@@ -46,6 +46,6 @@
    Verde bosque y miel   #1f4d3a   #e8a33d  #1a1a1a
    Negro elegante        #1a1a1a   #c9a227  #1a1a1a
    Rosa y fucsia         #a3245c   #e0307f  #ffffff
-   Morado y turquesa     #4b2a7b   #12857b  #ffffff
+   Morado y champagne    #4b2a78   #d8bd8a  #34234b
    (En todas, texto-principal va en #ffffff.)
    --------------------------------------------------------- */
