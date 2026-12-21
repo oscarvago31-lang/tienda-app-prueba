@@ -21,9 +21,6 @@ export const tieneDescuento = p => {
   return oferta != null && oferta >= 0 && oferta < normal;
 };
 export const precioFinal = p => tieneDescuento(p) ? Number(p.precio_descuento) : (Number(p.precio) || 0);
-export const porcentajeDescuento = p => tieneDescuento(p)
-  ? Math.round((1 - Number(p.precio_descuento) / Number(p.precio)) * 100)
-  : 0;
 export const cat = id => CATS.find(c => c.id === id) || CATS[0];
 
 export const ls = {

@@ -1,4 +1,4 @@
-import { sb, CATS, $, esc, mxn, cat, toast, pic, fotoUrl, fotosDe, tieneDescuento, porcentajeDescuento } from './common.js';
+import { sb, CATS, $, esc, mxn, cat, toast, pic, fotoUrl, fotosDe, tieneDescuento } from './common.js';
 
 const MAX_FOTOS = 8;
 let PRODS = [];
@@ -66,7 +66,7 @@ function renderLista() {
   $('#lista').innerHTML = l.length ? l.map(p => `
     <div class="al">
       <div class="ph">${pic(p)}</div>
-      <div><div>${esc(p.nombre)}</div><div class="small">${esc(cat(p.categoria).n)} · ${tieneDescuento(p) ? `<s>${mxn(p.precio)}</s> <b>${mxn(p.precio_descuento)}</b> <span class="discount">-${porcentajeDescuento(p)}%</span>` : mxn(p.precio)}${fotosDe(p).length > 1 ? ' · ' + fotosDe(p).length + ' fotos' : ''}${p.disponible ? '' : ' · <b>Agotado</b>'}</div></div>
+      <div><div>${esc(p.nombre)}</div><div class="small">${esc(cat(p.categoria).n)} · ${tieneDescuento(p) ? `<span class="admin-prices"><b>${mxn(p.precio_descuento)}</b><s>${mxn(p.precio)}</s></span>` : mxn(p.precio)}${fotosDe(p).length > 1 ? ' · ' + fotosDe(p).length + ' fotos' : ''}${p.disponible ? '' : ' · <b>Agotado</b>'}</div></div>
       <div class="acts">
         <button class="ghost" type="button" data-edit="${esc(p.id)}">Editar</button>
         <button class="ghost" type="button" data-del="${esc(p.id)}">Borrar</button>

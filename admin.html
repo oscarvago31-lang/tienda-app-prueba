@@ -49,9 +49,9 @@
         <label>Nombre<input id="pNombre" maxlength="80" required></label>
         <div class="row">
           <label>Precio normal (MXN)<input id="pPrecio" type="number" min="0" step="0.01" inputmode="decimal" required></label>
-          <label>Precio con descuento (MXN, opcional)<input id="pPrecioDescuento" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Déjalo vacío si no hay descuento"></label>
-          <label>Categoría<select id="pCat"></select></label>
+          <label>Descuento<input id="pPrecioDescuento" type="number" min="0" step="0.01" inputmode="decimal"></label>
         </div>
+        <label>Categoría<select id="pCat"></select></label>
         <label>Descripción<textarea id="pDesc" rows="3" maxlength="300" placeholder="Tamaño, color, marca, material…"></textarea></label>
         <div style="display:flex;flex-direction:column;gap:8px">
           <label>Fotos (puedes elegir varias a la vez, hasta 8)<input id="pFoto" type="file" accept="image/*" multiple></label>

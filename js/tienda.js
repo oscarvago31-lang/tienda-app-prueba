@@ -1,4 +1,4 @@
-import { sb, CATS, $, esc, mxn, cat, ls, toast, pic, fotosDe, fotoUrl, tieneDescuento, precioFinal, porcentajeDescuento } from './common.js';
+import { sb, CATS, $, esc, mxn, cat, ls, toast, pic, fotosDe, fotoUrl, tieneDescuento, precioFinal } from './common.js';
 
 const ICONO_FOTOS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>';
 
@@ -49,12 +49,12 @@ function renderGrid() {
     const n = fotosDe(p).length;
     return `
     <article class="p">
-      <button class="ph" type="button" data-ver="${esc(p.id)}" aria-label="${n > 1 ? `Ver las ${n} fotos de` : 'Ver detalles de'} ${esc(p.nombre)}">${pic(p)}<span class="tag">${esc(cat(p.categoria).n)}</span>${tieneDescuento(p) ? `<span class="sale">-${porcentajeDescuento(p)}%</span>` : ''}${n > 1 ? `<span class="nfot">${ICONO_FOTOS}${n}</span>` : ''}${p.disponible ? '' : '<span class="out">Agotado</span>'}</button>
+      <button class="ph" type="button" data-ver="${esc(p.id)}" aria-label="${n > 1 ? `Ver las ${n} fotos de` : 'Ver detalles de'} ${esc(p.nombre)}">${pic(p)}<span class="tag">${esc(cat(p.categoria).n)}</span>${n > 1 ? `<span class="nfot">${ICONO_FOTOS}${n}</span>` : ''}${p.disponible ? '' : '<span class="out">Agotado</span>'}</button>
       <div class="pb">
         <h3>${esc(p.nombre)}</h3>
         ${p.descripcion ? `<p>${esc(p.descripcion)}</p>` : ''}
         <div class="pr">
-          ${tieneDescuento(p) ? `<div class="price"><span class="discount">-${porcentajeDescuento(p)}%</span><b>${mxn(p.precio_descuento)}</b><s>${mxn(p.precio)}</s></div>` : `<div class="price"><b>${mxn(p.precio)}</b></div>`}
+          ${tieneDescuento(p) ? `<div class="price"><b>${mxn(p.precio_descuento)}</b><s>${mxn(p.precio)}</s></div>` : `<div class="price"><b>${mxn(p.precio)}</b></div>`}
           <button class="btn" type="button" data-add="${esc(p.id)}" ${p.disponible ? '' : 'disabled'}>Agregar</button>
         </div>
       </div>
@@ -140,7 +140,7 @@ function abrirFicha(p) {
       <h2 id="fichaT">${esc(p.nombre)}</h2>
       ${p.descripcion ? `<p>${esc(p.descripcion)}</p>` : ''}
       <div class="pr">
-        ${tieneDescuento(p) ? `<div class="price"><span class="discount">-${porcentajeDescuento(p)}%</span><b>${mxn(p.precio_descuento)}</b><s>${mxn(p.precio)}</s></div>` : `<div class="price"><b>${mxn(p.precio)}</b></div>`}
+        ${tieneDescuento(p) ? `<div class="price"><b>${mxn(p.precio_descuento)}</b><s>${mxn(p.precio)}</s></div>` : `<div class="price"><b>${mxn(p.precio)}</b></div>`}
         ${p.disponible
         ? `<button class="btn" type="button" data-add="${esc(p.id)}">Agregar al carrito</button>`
         : '<button class="btn" type="button" disabled>Agotado</button>'}</div>
