@@ -1,4 +1,4 @@
-import { sb, CATS, $, esc, mxn, cat, toast, pic, fotoUrl, fotosDe } from './common.js';
+import { sb, CATS, $, esc, mxn, cat, toast, pic, fotoUrl, fotosDe, tieneDescuento, porcentajeDescuento } from './common.js';
 
 const MAX_FOTOS = 8;
 let PRODS = [];
@@ -66,7 +66,7 @@ function renderLista() {
   $('#lista').innerHTML = l.length ? l.map(p => `
     <div class="al">
       <div class="ph">${pic(p)}</div>
-      <div><div>${esc(p.nombre)}</div><div class="small">${esc(cat(p.categoria).n)} · ${mxn(p.precio)}${fotosDe(p).length > 1 ? ' · ' + fotosDe(p).length + ' fotos' : ''}${p.disponible ? '' : ' · <b>Agotado</b>'}</div></div>
+      <div><div>${esc(p.nombre)}</div><div class="small">${esc(cat(p.categoria).n)} · ${tieneDescuento(p) ? `<s>${mxn(p.precio)}</s> <b>${mxn(p.precio_descuento)}</b> <span class="discount">-${porcentajeDescuento(p)}%</span>` : mxn(p.precio)}${fotosDe(p).length > 1 ? ' · ' + fotosDe(p).length + ' fotos' : ''}${p.disponible ? '' : ' · <b>Agotado</b>'}</div></div>
       <div class="acts">
         <button class="ghost" type="button" data-edit="${esc(p.id)}">Editar</button>
         <button class="ghost" type="button" data-del="${esc(p.id)}">Borrar</button>
@@ -121,6 +121,7 @@ function editar(p) {
   editando = p;
   $('#pNombre').value = p.nombre;
   $('#pPrecio').value = p.precio;
+  $('#pPrecioDescuento').value = p.precio_descuento ?? '';
   $('#pCat').value = p.categoria;
   $('#pDesc').value = p.descripcion || '';
   $('#pDisp').checked = p.disponible;
@@ -160,9 +161,16 @@ $('#fProd').addEventListener('submit', async e => {
       subidas.push(ruta); rutas.push(ruta);
     }
     btn.textContent = 'Guardando…';
+    const normal = Number($('#pPrecio').value) || 0;
+    const descuentoInput = $('#pPrecioDescuento').value.trim();
+    const descuento = descuentoInput === '' ? null : Number(descuentoInput);
+    if (descuento != null && descuento >= normal) {
+      throw new Error('El precio con descuento debe ser menor que el precio normal');
+    }
     const datos = {
       nombre: $('#pNombre').value.trim(),
-      precio: Number($('#pPrecio').value) || 0,
+      precio: normal,
+      precio_descuento: descuento,
       categoria: $('#pCat').value,
       descripcion: $('#pDesc').value.trim(),
       disponible: $('#pDisp').checked,

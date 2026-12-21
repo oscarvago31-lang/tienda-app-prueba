@@ -15,6 +15,15 @@ export const CATS = [
 export const $ = s => document.querySelector(s);
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const mxn = n => '$' + Number(n || 0).toLocaleString('es-MX', { maximumFractionDigits: 2 });
+export const tieneDescuento = p => {
+  const normal = Number(p?.precio) || 0;
+  const oferta = p?.precio_descuento == null ? null : Number(p.precio_descuento);
+  return oferta != null && oferta >= 0 && oferta < normal;
+};
+export const precioFinal = p => tieneDescuento(p) ? Number(p.precio_descuento) : (Number(p.precio) || 0);
+export const porcentajeDescuento = p => tieneDescuento(p)
+  ? Math.round((1 - Number(p.precio_descuento) / Number(p.precio)) * 100)
+  : 0;
 export const cat = id => CATS.find(c => c.id === id) || CATS[0];
 
 export const ls = {

@@ -9,6 +9,7 @@ create table if not exists public.productos (
   id          uuid primary key default gen_random_uuid(),
   nombre      text not null,
   precio      numeric(10,2) not null default 0 check (precio >= 0),
+  precio_descuento numeric(10,2) check (precio_descuento is null or (precio_descuento >= 0 and precio_descuento < precio)),
   categoria   text not null check (categoria in ('belleza','bolsos','relojes','plata','audio','ropa')),
   descripcion text not null default '',
   foto        text,                          -- ruta de la foto principal dentro del bucket "fotos"
@@ -17,7 +18,21 @@ create table if not exists public.productos (
   creado      timestamptz not null default now()
 );
 
--- 1b) VARIAS FOTOS POR PRODUCTO (para tiendas creadas antes de este cambio)
+-- 1b) CAMPOS AGREGADOS PARA TIENDAS CREADAS ANTES DE ESTOS CAMBIOS
+alter table public.productos add column if not exists precio_descuento numeric(10,2);
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint
+    where conname = 'productos_precio_descuento_check'
+      and conrelid = 'public.productos'::regclass
+  ) then
+    alter table public.productos
+      add constraint productos_precio_descuento_check
+      check (precio_descuento is null or (precio_descuento >= 0 and precio_descuento < precio));
+  end;
+end $$;
+
 alter table public.productos add column if not exists fotos text[] not null default '{}';
 update public.productos set fotos = array[foto]
   where foto is not null and cardinality(fotos) = 0;

@@ -1,4 +1,4 @@
-import { sb, CATS, $, esc, mxn, cat, ls, toast, pic, fotosDe, fotoUrl } from './common.js';
+import { sb, CATS, $, esc, mxn, cat, ls, toast, pic, fotosDe, fotoUrl, tieneDescuento, precioFinal, porcentajeDescuento } from './common.js';
 
 const ICONO_FOTOS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>';
 
@@ -23,7 +23,7 @@ async function cargar() {
 }
 
 function aplicarConfig() {
-  const n = CFG.nombre || 'Mi tienda';
+  const n = CFG.nombre || 'LUNOVA';
   $('#logo').textContent = n;
   document.title = n;
   if (CFG.zona) $('#pie').textContent = 'Pedidos por WhatsApp · Zona de entrega: ' + CFG.zona;
@@ -40,8 +40,8 @@ function renderGrid() {
   const o = $('#ord').value;
   const l = PRODS.filter(p => (sel === 'todo' || p.categoria === sel) &&
     (!q || (p.nombre + ' ' + (p.descripcion || '')).toLowerCase().includes(q)));
-  if (o === 'lo') l.sort((a, b) => a.precio - b.precio);
-  if (o === 'hi') l.sort((a, b) => b.precio - a.precio);
+  if (o === 'lo') l.sort((a, b) => precioFinal(a) - precioFinal(b));
+  if (o === 'hi') l.sort((a, b) => precioFinal(b) - precioFinal(a));
   const c = sel === 'todo' ? null : cat(sel);
   $('#secT').textContent = c ? c.n : 'Todo';
   $('#secN').textContent = (c ? c.d + ' · ' : '') + l.length + (l.length === 1 ? ' producto' : ' productos');
@@ -49,11 +49,14 @@ function renderGrid() {
     const n = fotosDe(p).length;
     return `
     <article class="p">
-      <button class="ph" type="button" data-ver="${esc(p.id)}" aria-label="${n > 1 ? `Ver las ${n} fotos de` : 'Ver detalles de'} ${esc(p.nombre)}">${pic(p)}<span class="tag">${esc(cat(p.categoria).n)}</span>${n > 1 ? `<span class="nfot">${ICONO_FOTOS}${n}</span>` : ''}${p.disponible ? '' : '<span class="out">Agotado</span>'}</button>
+      <button class="ph" type="button" data-ver="${esc(p.id)}" aria-label="${n > 1 ? `Ver las ${n} fotos de` : 'Ver detalles de'} ${esc(p.nombre)}">${pic(p)}<span class="tag">${esc(cat(p.categoria).n)}</span>${tieneDescuento(p) ? `<span class="sale">-${porcentajeDescuento(p)}%</span>` : ''}${n > 1 ? `<span class="nfot">${ICONO_FOTOS}${n}</span>` : ''}${p.disponible ? '' : '<span class="out">Agotado</span>'}</button>
       <div class="pb">
         <h3>${esc(p.nombre)}</h3>
         ${p.descripcion ? `<p>${esc(p.descripcion)}</p>` : ''}
-        <div class="pr"><b>${mxn(p.precio)}</b><button class="btn" type="button" data-add="${esc(p.id)}" ${p.disponible ? '' : 'disabled'}>Agregar</button></div>
+        <div class="pr">
+          ${tieneDescuento(p) ? `<div class="price"><span class="discount">-${porcentajeDescuento(p)}%</span><b>${mxn(p.precio_descuento)}</b><s>${mxn(p.precio)}</s></div>` : `<div class="price"><b>${mxn(p.precio)}</b></div>`}
+          <button class="btn" type="button" data-add="${esc(p.id)}" ${p.disponible ? '' : 'disabled'}>Agregar</button>
+        </div>
       </div>
     </article>`;
   }).join('')
@@ -73,12 +76,12 @@ function renderCart() {
   $('#cartList').innerHTML = it.length ? it.map(({ p, q }) => `
     <div class="ci">
       <div class="ph">${pic(p)}</div>
-      <div><div class="n">${esc(p.nombre)}</div><div class="s">${mxn(p.precio)} c/u</div></div>
+      <div><div class="n">${esc(p.nombre)}</div><div class="s">${tieneDescuento(p) ? `<s>${mxn(p.precio)}</s> <b>${mxn(p.precio_descuento)} c/u</b>` : `${mxn(precioFinal(p))} c/u`}</div></div>
       <div class="qty"><button type="button" data-dec="${esc(p.id)}" aria-label="Quitar uno">−</button><span>${q}</span><button type="button" data-inc="${esc(p.id)}" aria-label="Agregar uno">+</button></div>
     </div>`).join('') : '<p class="empty">Tu carrito está vacío.</p>';
 
   const f = ls.get('tienda-cliente') || {};
-  const tot = it.reduce((a, x) => a + x.q * x.p.precio, 0);
+  const tot = it.reduce((a, x) => a + x.q * precioFinal(x.p), 0);
   $('#cartFoot').innerHTML = it.length ? `
     <div class="tot"><span>Total</span><b>${mxn(tot)}</b></div>
     <label>Tu nombre<input id="kN" value="${esc(f.n || '')}" maxlength="60" autocomplete="name"></label>
@@ -94,11 +97,11 @@ function renderCart() {
 
 function mensaje() {
   const it = items();
-  const tot = it.reduce((a, x) => a + x.q * x.p.precio, 0);
+  const tot = it.reduce((a, x) => a + x.q * precioFinal(x.p), 0);
   const n = $('#kN').value.trim(), e = $('#kE').value, o = $('#kO').value.trim();
   ls.set('tienda-cliente', { n, e, o });
   return `Hola ${CFG.nombre}, quiero hacer este pedido:\n` +
-    it.map(x => `• ${x.q} x ${x.p.nombre} — ${mxn(x.q * x.p.precio)}`).join('\n') +
+    it.map(x => `• ${x.q} x ${x.p.nombre} — ${mxn(x.q * precioFinal(x.p))}${tieneDescuento(x.p) ? ` (precio de oferta ${mxn(precioFinal(x.p))}, antes ${mxn(x.p.precio)} c/u)` : ''}`).join('\n') +
     `\nTotal: ${mxn(tot)}\nNombre: ${n || '-'}\nEntrega: ${e}` + (o ? `\nNotas: ${o}` : '');
 }
 
@@ -136,7 +139,9 @@ function abrirFicha(p) {
       <span class="small">${esc(cat(p.categoria).n)}</span>
       <h2 id="fichaT">${esc(p.nombre)}</h2>
       ${p.descripcion ? `<p>${esc(p.descripcion)}</p>` : ''}
-      <div class="pr"><b>${mxn(p.precio)}</b>${p.disponible
+      <div class="pr">
+        ${tieneDescuento(p) ? `<div class="price"><span class="discount">-${porcentajeDescuento(p)}%</span><b>${mxn(p.precio_descuento)}</b><s>${mxn(p.precio)}</s></div>` : `<div class="price"><b>${mxn(p.precio)}</b></div>`}
+        ${p.disponible
         ? `<button class="btn" type="button" data-add="${esc(p.id)}">Agregar al carrito</button>`
         : '<button class="btn" type="button" disabled>Agotado</button>'}</div>
     </div>`;
