@@ -48,7 +48,8 @@
         <h3 id="fTitulo">Nuevo producto</h3>
         <label>Nombre<input id="pNombre" maxlength="80" required></label>
         <div class="row">
-          <label>Precio (MXN)<input id="pPrecio" type="number" min="0" step="0.01" inputmode="decimal" required></label>
+          <label>Precio normal (MXN)<input id="pPrecio" type="number" min="0" step="0.01" inputmode="decimal" required></label>
+          <label>Precio con descuento (MXN, opcional)<input id="pPrecioDescuento" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Déjalo vacío si no hay descuento"></label>
           <label>Categoría<select id="pCat"></select></label>
         </div>
         <label>Descripción<textarea id="pDesc" rows="3" maxlength="300" placeholder="Tamaño, color, marca, material…"></textarea></label>
