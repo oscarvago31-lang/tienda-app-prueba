@@ -24,7 +24,7 @@ async function cargar() {
 
 function aplicarConfig() {
   const n = CFG.nombre || 'LUNOVA';
-  $('#logo').textContent = n;
+  $('#logoName').textContent = n;
   document.title = n;
   if (CFG.zona) $('#pie').textContent = 'Pedidos por WhatsApp · Zona de entrega: ' + CFG.zona;
 }
