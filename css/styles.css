@@ -63,16 +63,16 @@ header .ghost{background:transparent;color:var(--onwine);border-color:var(--onwi
 .cartb:active:not(:disabled){transform:translateY(0);box-shadow:0 1px 3px rgba(24,12,38,.16)}
 .cartb b{
   position:absolute;
-  top:-7px;
-  right:-6px;
-  background:#f4e5c2;
+  top:-5px;
+  right:-5px;
+  background:#f7e9c8;
   color:#39234f;
   border:2px solid var(--wine);
   border-radius:99px;
-  font-size:11px;
+  font-size:10px;
   font-weight:700;
-  min-width:21px;
-  height:21px;
+  min-width:19px;
+  height:19px;
   display:grid;
   place-items:center;
   padding:0 5px;
@@ -110,7 +110,22 @@ main{padding:22px 0 60px}
 .pb p{margin:0;font-size:13px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
 .pr b{font-size:19px}
-.pr .btn{padding:8px 14px}
+.pr .btn{
+  padding:8px 14px;
+  background:#b98532;
+  color:#352044;
+  border:1px solid #a97829;
+  box-shadow:0 2px 0 #8f6425;
+}
+.pr .btn:hover:not(:disabled){
+  background:#c7953d;
+  filter:none;
+  box-shadow:0 3px 0 #8f6425;
+}
+.pr .btn:active:not(:disabled){
+  background:#aa792c;
+  box-shadow:0 1px 0 #80591f;
+}
 .pr .btn:disabled{background:var(--line);color:var(--mut);cursor:not-allowed;opacity:1}
 .empty{padding:40px 0;color:var(--mut);text-align:center}
 
