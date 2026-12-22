@@ -181,7 +181,8 @@ body:has(dialog[open]){overflow:hidden}
 .ficha::backdrop{background:rgba(20,8,12,.55)}
 .ficha .fx{position:absolute;top:8px;right:8px;z-index:2;background:rgba(255,255,255,.88);color:#22161a;border-radius:50%}
 .fg{position:relative;aspect-ratio:1;background:var(--blush);display:grid;place-items:center;overflow:hidden;touch-action:pan-y}
-.fg .oferta-ficha{top:14px;right:14px;z-index:3;font-size:12px;padding:7px 11px;box-shadow:0 2px 8px rgba(55,18,35,.18)}
+.fg .oferta-ficha{top:14px;left:14px;right:auto;z-index:1;font-size:12px;padding:7px 11px;box-shadow:0 2px 8px rgba(55,18,35,.18)}
+@media (max-width:480px){.fg .oferta-ficha{top:12px;left:12px;font-size:11px;padding:6px 9px}}
 .fg img{width:100%;height:100%;object-fit:contain}
 @media (min-width:700px){.fg{aspect-ratio:1.08;max-height:480px}.fg img{padding:12px}}
 .fg>svg{width:40%;height:40%;color:var(--icon)}
