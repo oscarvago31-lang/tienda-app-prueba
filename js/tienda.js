@@ -24,7 +24,7 @@ async function cargar() {
 
 function aplicarConfig() {
   const n = CFG.nombre || 'LUNOVA';
-  $('#logoName').textContent = n;
+  $('#logo').textContent = n;
   document.title = n;
   if (CFG.zona) $('#pie').textContent = 'Pedidos por WhatsApp · Zona de entrega: ' + CFG.zona;
 }
@@ -47,9 +47,12 @@ function renderGrid() {
   $('#secN').textContent = (c ? c.d + ' · ' : '') + l.length + (l.length === 1 ? ' producto' : ' productos');
   $('#grid').innerHTML = l.length ? l.map(p => {
     const n = fotosDe(p).length;
+    const descuentoPct = tieneDescuento(p) && Number(p.precio) > 0
+      ? Math.round((1 - Number(p.precio_descuento) / Number(p.precio)) * 100)
+      : 0;
     return `
     <article class="p">
-      <button class="ph" type="button" data-ver="${esc(p.id)}" aria-label="${n > 1 ? `Ver las ${n} fotos de` : 'Ver detalles de'} ${esc(p.nombre)}">${pic(p)}<span class="tag">${esc(cat(p.categoria).n)}</span>${n > 1 ? `<span class="nfot">${ICONO_FOTOS}${n}</span>` : ''}${p.disponible ? '' : '<span class="out">Agotado</span>'}</button>
+      <button class="ph" type="button" data-ver="${esc(p.id)}" aria-label="${n > 1 ? `Ver las ${n} fotos de` : 'Ver detalles de'} ${esc(p.nombre)}">${pic(p)}<span class="tag">${esc(cat(p.categoria).n)}</span>${descuentoPct > 0 ? `<span class="oferta">OFERTA · -${descuentoPct}%</span>` : ''}${n > 1 ? `<span class="nfot">${ICONO_FOTOS}${n}</span>` : ''}${p.disponible ? '' : '<span class="out">Agotado</span>'}</button>
       <div class="pb">
         <h3>${esc(p.nombre)}</h3>
         ${p.descripcion ? `<p>${esc(p.descripcion)}</p>` : ''}
@@ -125,9 +128,13 @@ let fichaP = null, fichaI = 0;
 function abrirFicha(p) {
   fichaP = p; fichaI = 0;
   const fs = fotosDe(p), n = fs.length;
+  const descuentoPct = tieneDescuento(p) && Number(p.precio) > 0
+    ? Math.round((1 - Number(p.precio_descuento) / Number(p.precio)) * 100)
+    : 0;
   $('#fichaBody').innerHTML = `
     <div class="fg" id="fg">
       ${n ? `<img id="fgImg" src="${esc(fotoUrl(fs[0]))}" alt="">` : pic(p)}
+      ${descuentoPct > 0 ? `<span class="oferta oferta-ficha">OFERTA · -${descuentoPct}%</span>` : ''}
       ${n > 1 ? `
         <button class="nav fprev" type="button" data-paso="-1" aria-label="Foto anterior">‹</button>
         <button class="nav fnext" type="button" data-paso="1" aria-label="Foto siguiente">›</button>
